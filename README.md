@@ -106,6 +106,31 @@ The new version is reported, with one line of highlights from that release's CHA
 
 The current template's getting-started skill asks for fin.py 1.5.2 or newer, because the watchlist, filing-diff, insider, credit, macro, and thesis skills use commands added in that line.
 
+## Versioning
+
+Three numbers move separately. They do not have to match.
+
+| Version | Source of truth | Now |
+| --- | --- | --- |
+| This repo (Gordon-Gekko) | GitHub releases and tags on this repository | None yet. Releases will track the bot template version, for example v2.2. |
+| Bot template | `template_version` in [bot-finance-tool `template/template-version.json`](https://github.com/ipcanada/bot-finance-tool/blob/main/template/template-version.json). The same number is the `v2.2` prefix on the description and the `Template version:` line in finance-analyst-getting-started. | v2.2 (released 2026-12-15) |
+| fin.py | `__version__` in `fin.py`, published as [bot-finance-tool release tags](https://github.com/ipcanada/bot-finance-tool/releases). `fin.py --version` prints `fin.py X.Y.Z`. | v1.5.3 |
+
+bot-template-update compares the installed template with that JSON file, not with this repo's tags. The installed value is the `Template version: vN` line, and any saved note `Installed template version: vN`. If those two differ, the owner is told both and the skill line wins unless the owner says otherwise. Versions compare numerically after the leading `v` (`v2` equals `v2.0`, and that is older than `v2.1`, which is older than `v3`).
+
+finance-market-data compares installed fin.py with the `tag_name` on bot-finance-tool's latest release (`python3 $FIN --version`, then the GitHub releases API). No `--version` output means older than 1.0.0.
+
+A mismatch means:
+
+- **Installed template or skills older than `template-version.json`.** The bot shows the published version, date, and change list, and rewrites skills only after a yes. It does not update fin.py.
+- **Installed fin.py older than the latest bot-finance-tool release.** The bot tells the owner the new version number and updates only after a yes. Until then it keeps using the installed copy.
+- **This repo's skill files behind `template/skills/` in bot-finance-tool.** The bot does not check Gordon-Gekko. It diffs the skills it has against the bodies in bot-finance-tool. If the copies here lag those files, this repo is behind the template the bot will offer. Updating an installed bot still waits for a yes. Catching this repo up is a separate change here.
+
+Minimum fin.py versions the files declare:
+
+- `template-version.json` says watchlist-monitor, filing-diff, insider-institutional-flow, credit-stress-test, macro-dashboard, and thesis-tracker need fin.py 1.5.2 or newer, and that getting started requires fin.py v1.5.2 or newer. Those six skills say the same. finance-analyst-getting-started says to install the latest release, fin.py v1.5.2 or newer.
+- finance-market-data states older floors for particular features: SEDAR+ from fin.py 1.0.0, `constituents` and `earnings-calendar` from 1.1.0, the income-statement chart from 1.2.0, and the chart rules plus the pre-export check assume 1.4.1 or newer. index-earnings-calendar and index-registry-update also name the 1.1.0 registry seed.
+
 ## Setup
 
 SEC EDGAR requires a User-Agent that contains a name and a contact email. Set it only with the `SEC_USER_AGENT` environment variable. Do not write that value into a file in this repository, a skill, or a commit.
@@ -133,4 +158,4 @@ Outputs are drafts for professional review. They are not investment, legal, or t
 
 [Apache License 2.0](LICENSE).
 
-The skills under `skills/` are copied from [bot-finance-tool](https://github.com/ipcanada/bot-finance-tool) (Apache-2.0, Copyright 2026 ipcanada). That project's NOTICE requires this attribution for the skill text: the companion agent skills were adapted from [Anthropic's financial-services](https://github.com/anthropics/financial-services) repository (Apache-2.0), with data sources swapped to fin.py and SEC EDGAR. The notice is in [NOTICE](NOTICE). This repo does not include bot-finance-tool's Open Sans font files, so the font notice is not repeated.
+The skills under `skills/` are copied from [bot-finance-tool](https://github.com/ipcanada/bot-finance-tool) (Apache-2.0, Copyright 2026 ipcanada). That project's NOTICE requires this attribution for the skill text: the companion agent skills were adapted from [Anthropic's financial-services](https://github.com/anthropics/financial-services) repository (Apache-2.0), with data sources swapped to fin.py and SEC EDGAR. The notice is in [NOTICE](NOTICE).
