@@ -112,7 +112,7 @@ Three numbers move separately. They do not have to match.
 
 | Version | Source of truth | Now |
 | --- | --- | --- |
-| This repo (Gordon-Gekko) | GitHub releases and tags on this repository | None yet. Releases will track the bot template version, for example v2.2. |
+| This repo (Gordon-Gekko) | GitHub releases and tags on this repository | [v2.2](https://github.com/ipcanada/Gordon-Gekko/releases/tag/v2.2). Releases track the bot template version. |
 | Bot template | `template_version` in [bot-finance-tool `template/template-version.json`](https://github.com/ipcanada/bot-finance-tool/blob/main/template/template-version.json). The same number is the `v2.2` prefix on the description and the `Template version:` line in finance-analyst-getting-started. | v2.2 (released 2026-12-15) |
 | fin.py | `__version__` in `fin.py`, published as [bot-finance-tool release tags](https://github.com/ipcanada/bot-finance-tool/releases). `fin.py --version` prints `fin.py X.Y.Z`. | v1.5.3 |
 
