@@ -1,0 +1,15 @@
+Gordon Gekko
+Copyright 2026 ipcanada
+
+The skill files under skills/ are copied from bot-finance-tool
+(https://github.com/ipcanada/bot-finance-tool), Apache License 2.0.
+
+bot-finance-tool
+Copyright 2026 ipcanada
+
+The companion agent skills were adapted from Anthropic's financial-services
+repository (https://github.com/anthropics/financial-services, Apache-2.0),
+with data sources swapped to fin.py and SEC EDGAR.
+
+This repository does not include the Open Sans font files shipped with
+bot-finance-tool, so that project's font notice is not repeated here.
